@@ -1,96 +1,134 @@
-# PeakFlow MKE: Milwaukee Roofing Growth OS
+# PeakFlow MKE: The Milwaukee Roofing Growth OS
 
-A comprehensive operating system for Milwaukee roofing businesses to manufacture network leverage through market intelligence, automated outreach, and disciplined pipeline execution.
+> **Manufacturing Network Leverage for the Modern Roofing Enterprise.**
 
-[![Changelog](https://img.shields.io/badge/changelog-v0.1.0-blue)](docs/CHANGELOG.md)
-[![Roadmap](https://img.shields.io/badge/roadmap-2026-green)](docs/ROADMAP.md)
+PeakFlow MKE is a comprehensive, enterprise-grade operating system designed specifically for Milwaukee-based roofing contractors. It bridges the gap between raw geospatial data and actionable revenue through intelligent market ingestion, relationship-gated CRM, and AI-orchestrated sales workflows.
 
-## ??? Architecture Overview
+---
 
-PeakFlow MKE uses a modern, decoupled architecture designed for geospatial performance and high-velocity outreach.
+## 🚀 Core Capabilities
 
-\\\mermaid
+### 🌍 GIS Intelligence & Market Ingestion
+Automated, real-time ingestion of Milwaukee, Waukesha, Washington, and Ozaukee county data layers.
+- **Socrata Integration**: Direct feeds from City of Milwaukee for residential roofing permits and MPROP property data.
+- **ArcGIS Connectors**: High-fidelity parcel mapping and tax layer synchronization.
+- **PostGIS Engine**: Geospatial indices for neighborhood-level lead scoring and storm event identification.
+
+### 🕸️ Growth CRM & Relationship Graphing
+Moving beyond standard contact management by mapping the industry's social topography.
+- **Network Leverage**: Track relationships between adjusters, agents, and referral partners.
+- **Lead Scoring**: Proximity-based prioritization on high-intent streets with aging roofing stock.
+- **Activity Intelligence**: Automated intent analysis from call notes and communication history.
+
+### 🤖 AI Orchestration Layer
+A deterministic "Next Best Action" engine powered by OpenAI.
+- **Automated Summaries**: Instant post-call analysis and sentiment tracking.
+- **Drafting Assistant**: AI-generated follow-up sequences tailored to specific homeowner pain points.
+- **Lead Enrichment**: Automatic classification of lead quality based on permit history and geospatial markers.
+
+---
+
+## 🛠️ Technical Architecture
+
+PeakFlow MKE utilizes a decoupled, high-performance architecture designed for scale and geospatial efficiency.
+
+```mermaid
 graph TD
-    User((User))
-    FE[Next.js Frontend]
-    BE[FastAPI Backend]
-    DB[(PostgreSQL + PostGIS)]
-    RD[(Redis + Celery)]
-    AI[OpenAI Intelligence]
-    TW[Twilio / Stripe]
+    subgraph Ingestion
+        SOC[Socrata API]
+        ARC[ArcGIS API]
+        OWM[Weather/Storm Data]
+    end
 
-    User <--> FE
-    FE <--> BE
-    BE <--> DB
-    BE <--> RD
-    BE <--> AI
-    BE <--> TW
-\\\
+    subgraph Core_Engine["Growth OS (FastAPI)"]
+        GIS[PostGIS Engine]
+        CRM[Relationship Graph]
+        AI[AI Copilot Layer]
+    end
 
-## ?? Project Structure
+    subgraph Interface
+        DASH[Next.js Dashboard]
+        MAPVIEW[Mapbox GL JS]
+    end
 
-\\\	ext
+    subgraph Outreach
+        TWI[Twilio SMS/Voice]
+        STP[Stripe Payments]
+        DSG[DocuSign]
+    end
+
+    SOC --> GIS
+    ARC --> GIS
+    GIS --> CRM
+    CRM --> AI
+    AI --> Interface
+    Interface --> Outreach
+```
+
+### Tech Stack
+- **Backend**: FastAPI (Python 3.11+), SQLAlchemy, GeoAlchemy2, Celery/Redis.
+- **Storage**: PostgreSQL with PostGIS extension.
+- **Frontend**: Next.js 14 (App Router), Tailwind CSS, shadcn/ui, TanStack Query.
+- **Geospatial**: Mapbox GL JS for interactive heatmap visualization.
+
+---
+
+## 📂 Project Anatomy
+
+```text
 peakflow/
-+-- backend/                # FastAPI Application
-�   +-- ai/                 # AI Copilot & Logic
-�   +-- connectors/         # Data ingestion connectors
-�   +-- crm/                # CRM business logic
-�   +-- integrations/       # Twilio, Stripe, OpenAI handlers
-�   +-- models.py           # SQLAlchemy/GeoAlchemy2 Models
-�   +-- main.py             # API Entry Point
-+-- frontend/               # Next.js Application
-�   +-- src/
-�   �   +-- app/            # App Router (Pages & Layouts)
-�   �   +-- components/     # UI Components (shadcn/ui)
-�   �   +-- lib/            # Utilities & API Hooks
-+-- docs/                   # Project Documentation
-�   +-- CHANGELOG.md        # Project history
-�   +-- ROADMAP.md          # Future Development Phases
-+-- docker-compose.yml      # Local Services (DB, Redis, API)
-\\\
+├── backend/                # FastAPI Application Core
+│   ├── ai/                 # AI Copilot & Intent Logic
+│   ├── connectors/         # Data Ingestion (Socrata, ArcGIS)
+│   ├── crm/                # Relationship Graphing & Lead Management
+│   ├── integrations/       # Twilio, Stripe, OpenAI Handlers
+│   ├── models.py           # SQLAlchemy/GeoAlchemy2 Spatial Models
+│   └── main.py             # API Entry Point
+├── frontend/               # Next.js Application
+│   ├── src/app/            # High-Fidelity Dashboards & Routes
+│   ├── src/components/     # UI Design System (shadcn/ui)
+│   └── src/lib/            # State Management & API Hooks
+├── docs/                   # Engineering & Product Documentation
+│   ├── CHANGELOG.md        # Versioned history & error logs
+│   └── ROADMAP.md          # 2026 Development Strategy
+└── docker-compose.yml      # Local Services (DB, Redis, API)
+```
 
-## ?? Getting Started
+---
+
+## 🚦 Getting Started
 
 ### Prerequisites
-- Docker and Docker Compose
-- Node.js (v20+)
-- Mapbox Access Token
-- OpenAI API Key
+- **Docker**: For local PostGIS and Redis services.
+- **Node.js 20+**: For frontend development.
+- **API Access**: Mapbox Token, OpenAI Key, Twilio Credentials.
 
-### Installation & Development
+### Quick Setup
 
-1. **Clone and Setup**
-   \\\ash
-   git clone <repository-url>
-   cd peakflow
-   \\\
+1. **Environment Configuration**
+   Initialize your `.env` files in the root directory based on the provided schemas.
 
-2. **Environment Variables**
-   Create a .env file in the root based on individual module requirements (Mapbox, OpenAI, Twilio tokens).
-
-3. **Launch Infrastructure**
-   \\\ash
+2. **Launch Services**
+   ```bash
    docker-compose up -d
-   \\\
-   *This starts the PostgreSQL (PostGIS) bus and the Backend API.*
+   ```
+   *Note: This initializes the PostgreSQL/PostGIS database and starts the API.*
 
-4. **Frontend Development**
-   \\\ash
+3. **Frontend Initialization**
+   ```bash
    cd frontend
    npm install
    npm run dev
-   \\\
+   ```
 
-## ??? Core Modules
+---
 
-- **Market Intelligence**: Automatic ingestion of Milwaukee permit/property data and county parcel layers using PostGIS.
-- **Lead Dashboard**: Geospatial heatmap and scoring for high-intent streets based on roof age and storm history.
-- **Relationship CRM**: Graphing for adjusters, agents, and referral partners to identify network leverage.
-- **AI Copilot**: Automated call summaries, follow-up drafting, and intent analysis.
-- **Production Ops**: Real-time job board and crew management (Phase 3).
+## 📄 Documentation & Support
 
-## ?? Documentation
+- **Changelog**: [Read recent updates and fixes](docs/CHANGELOG.md).
+- **Roadmap**: [View the 2026 feature horizon](docs/ROADMAP.md).
+- **API Reference**: Swagger UI available at `http://localhost:8000/docs` in development.
 
-- [Changelog](docs/CHANGELOG.md) - Project history and versioning.
-- [Roadmap](docs/ROADMAP.md) - Planned features and growth phases.
-- **API Docs**: Available at http://localhost:8000/docs when the backend is running.
+---
+
+© 2026 PeakFlow MKE. All Rights Reserved.
