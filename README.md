@@ -99,27 +99,56 @@ peakflow/
 ## 🚦 Getting Started
 
 ### Prerequisites
-- **Docker**: For local PostGIS and Redis services.
-- **Node.js 20+**: For frontend development.
-- **API Access**: Mapbox Token, OpenAI Key, Twilio Credentials.
+- **Docker Desktop** – for PostgreSQL + Redis (db only in hybrid mode)
+- **Node.js 20+** – for frontend and root scripts
+- **Python 3.11+** – for backend (hybrid mode only)
+- **API Access** – Mapbox Token, OpenAI Key, Twilio Credentials
 
 ### Quick Setup
 
-1. **Environment Configuration**
-   Initialize your `.env` files in the root directory based on the provided schemas.
+1. **Prerequisites**
+   - Docker Desktop running
+   - Node.js 20+ (for `npm start`)
 
-2. **Launch Services**
+2. **Environment** (optional)
    ```bash
-   docker-compose up -d
+   cp .env.example .env
+   # Edit .env with API keys (Mapbox, OpenAI, etc.)
    ```
-   *Note: This initializes the PostgreSQL/PostGIS database and starts the API.*
 
-3. **Frontend Initialization**
+3. **Start Everything**
+
+   **Fast (recommended)** – hybrid: DB/Redis in Docker, backend + frontend native:
    ```bash
-   cd frontend
-   npm install
+   pip install -r backend/requirements.txt  # once
    npm run dev
    ```
+   ~15–30 seconds startup. Hot reload on both frontend and backend.
+
+   **Full** – all services in Docker (prod-like):
+   ```bash
+   npm start
+   ```
+
+   Both serve:
+   - **Frontend**: http://localhost:4000
+   - **API docs**: http://localhost:8000/docs
+
+   Or from VS Code/Cursor: `Ctrl+Shift+B` → **Run Task → PeakFlow: Dev (Hybrid)**
+
+4. **Detached mode** (background)
+   ```bash
+   npm run start:docker:detached
+   ```
+
+5. **Stop services**
+   ```bash
+   npm run stop
+   ```
+
+6. **Run tests**
+   - Backend (with `db` and `redis` running): `cd backend && pytest tests/ -v`
+   - Frontend: `cd frontend && npm test -- --run`
 
 ---
 

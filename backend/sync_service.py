@@ -1,5 +1,4 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from connectors.milwaukee_socrata.py import MilwaukeeSocrataConnector # Error in path? I should check.
 from database import AsyncSessionLocal
 import asyncio
 

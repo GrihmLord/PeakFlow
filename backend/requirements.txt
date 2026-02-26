@@ -11,3 +11,8 @@ celery
 geoalchemy2
 openai
 requests
+stripe
+twilio
+pytest
+pytest-asyncio
+httpx
