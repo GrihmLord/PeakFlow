@@ -1,13 +1,12 @@
-# PeakFlow MKE Roadmap
+# PeakFlow Global OS - Development Roadmap
 
-This roadmap outlines the planned development phases for the Milwaukee Roofing Growth OS.
+This roadmap outlines the planned development phases for the Global Roofing Growth OS. This list is not exhaustive and will be refined as market feedback dictates.
 
 ## Phase 1: Foundation & GIS Intelligence (Q1 2026)
-- [x] Initial FastAPI + Next.js architecture.
-- [x] PostGIS Parcel Layer Integration: Real-time parcel mapping for Milwaukee County.
-
-- [ ] Storm Event Ingestion: Automated ingestion of NOA/NWS storm data for targeted area identification.
-- [ ] Permit Scraper: Automated daily ingestion of residential roofing permits from City of Milwaukee portal.
+- [x] Initial Architecture: FastAPI backend + Next.js frontend structure.
+- [x] PostGIS Parcel Layer Integration: Real-time parcel mapping for targeted counties.
+- [x] Database Configuration: SQLAlchemy models with GeoAlchemy2 logic ready.
+- [x] Socrata Multi-State Sync: Automated ingestion of residential roofing permits (Chicago, NYC, MKE).
 
 ## Phase 2: AI-Powered Outreach (Q2 2026)
 - [ ] Lead Scoring Engine: AI-driven prioritization of high-intent streets based on roof age and storm history.
@@ -25,4 +24,4 @@ This roadmap outlines the planned development phases for the Milwaukee Roofing G
 - [ ] Referral Network Graph: Advanced visualization of the referral ecosystem to identify key "Network Leverage" points.
 
 ---
-*Note: This roadmap is subject to change as we gather more data from the Milwaukee roofing market.*
+*Note: This roadmap is subject to change as we gather more data from the global roofing market.*

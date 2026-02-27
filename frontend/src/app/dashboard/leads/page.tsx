@@ -45,7 +45,7 @@ export default function LeadsPage() {
         label: lead.address
     })).filter((m) => m.lat && m.lng);
 
-    if (isLoading) return <div className="p-8 text-center">Loading Milwaukee Roofing Leads...</div>;
+    if (isLoading) return <div className="p-8 text-center text-slate-300">Loading National Roofing Leads...</div>;
     if (error) return <div className="p-8 text-center text-red-500">Error loading leads. Is the backend running?</div>;
 
     return (

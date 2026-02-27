@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Sidebar } from "@/components/Sidebar";
 
 export const metadata: Metadata = {
-    title: "PeakFlow MKE - Dashboard",
-    description: "Milwaukee Roofing Growth OS",
+    title: "PeakFlow | Global Roofing OS",
+    description: "Global Roofing Growth OS",
 };
 
 export default function DashboardLayout({

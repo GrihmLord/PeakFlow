@@ -8,7 +8,7 @@ class MilwaukeeSocrataConnector(BaseConnector):
         # e.g., Permits: https://data.milwaukee.gov/resource/8p9s-msh8.json
         super().__init__("milwaukee_socrata", f"https://data.milwaukee.gov/resource/{endpoint}.json")
 
-    async def fetch_raw(self, params: Dict[str, Any] = None) -> List[Dict[Dict[str, Any]]]:
+    async def fetch_raw(self, params: Dict[str, Any] = None) -> List[Dict[str, Any]]:
         if params is None:
             params = {"$limit": 1000, "$order": "applied_date DESC"}
         response = requests.get(self.base_url, params=params)

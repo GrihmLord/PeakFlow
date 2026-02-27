@@ -1,16 +1,16 @@
-# PeakFlow MKE: The Milwaukee Roofing Growth OS
+# PeakFlow Global: The Roofing Growth OS
 
 > **Manufacturing Network Leverage for the Modern Roofing Enterprise.**
 
-PeakFlow MKE is a comprehensive, enterprise-grade operating system designed specifically for Milwaukee-based roofing contractors. It bridges the gap between raw geospatial data and actionable revenue through intelligent market ingestion, relationship-gated CRM, and AI-orchestrated sales workflows.
+PeakFlow Global is a comprehensive, enterprise-grade operating system designed specifically for continental roofing contractors. It bridges the gap between raw geospatial data and actionable revenue through intelligent multi-state market ingestion, relationship-gated CRM, and AI-orchestrated sales workflows.
 
 ---
 
 ## 🚀 Core Capabilities
 
 ### 🌍 GIS Intelligence & Market Ingestion
-Automated, real-time ingestion of Milwaukee, Waukesha, Washington, and Ozaukee county data layers.
-- **Socrata Integration**: Direct feeds from City of Milwaukee for residential roofing permits and MPROP property data.
+Automated, real-time ingestion of National municipal data layers (Chicago, New York, Milwaukee, etc.).
+- **Socrata Integration**: Direct feeds from unified Open Data APIs for residential roofing permits and MPROP property data.
 - **ArcGIS Connectors**: High-fidelity parcel mapping and tax layer synchronization.
 - **PostGIS Engine**: Geospatial indices for neighborhood-level lead scoring and storm event identification.
 
@@ -30,7 +30,7 @@ A deterministic "Next Best Action" engine powered by OpenAI.
 
 ## 🛠️ Technical Architecture
 
-PeakFlow MKE utilizes a decoupled, high-performance architecture designed for scale and geospatial efficiency.
+PeakFlow Global utilizes a decoupled, high-performance architecture designed for scale and geospatial efficiency natively supporting Vercel Monorepo deployment.
 
 ```mermaid
 graph TD
@@ -160,4 +160,4 @@ peakflow/
 
 ---
 
-© 2026 PeakFlow MKE. All Rights Reserved.
+© 2026 PeakFlow Global OS. All Rights Reserved.

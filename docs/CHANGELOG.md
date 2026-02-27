@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Initial Project Structure**: Base directory with backend/ (FastAPI) and frontend/ (Next.js).
 - **Core Models**: SQLAlchemy/GeoAlchemy2 models for User, County, Property, Permit, Deal, Contact, Activity, and Communication.
-- **Market Intelligence**: Infrastructure for Milwaukee permit/property data ingestion with PostGIS support.
+- **Market Intelligence**: Infrastructure for multi-state permit/property data ingestion with PostGIS support.
 - **CRM Module**: Relationship management for adjusters, agents, and referral partners.
 - **AI Intelligence**: Backend logic for automated call summaries and follow-up drafting.
 - **Integrations**: 

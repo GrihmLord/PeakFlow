@@ -10,7 +10,7 @@ export default function DashboardPage() {
             <div className="flex justify-between items-center">
                 <div>
                     <h1 className="text-3xl font-bold">Market Intelligence</h1>
-                    <p className="text-slate-400">Milwaukee Regional Targeting OS</p>
+                    <p className="text-slate-400">National Roofing Pipeline</p>
                 </div>
             </div>
 

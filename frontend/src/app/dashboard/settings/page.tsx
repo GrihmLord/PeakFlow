@@ -30,7 +30,7 @@ export default function SettingsPage() {
             <div className="flex justify-between items-center">
                 <div>
                     <h1 className="text-3xl font-bold">Settings</h1>
-                    <p className="text-slate-400">Manage your Milwaukee Roofing OS configuration</p>
+                    <p className="text-slate-400">Manage your Global Roofing OS configuration</p>
                 </div>
                 <Button className="bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/20">
                     <Save className="h-4 w-4 mr-2" /> Save Changes
@@ -85,7 +85,7 @@ export default function SettingsPage() {
                             </div>
                             <div className="space-y-2">
                                 <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Business Address</label>
-                                <Input defaultValue="Milwaukee, WI" className="bg-slate-950 border-slate-800 focus:border-blue-500/50" />
+                                <Input defaultValue="Chicago, IL, USA" className="bg-slate-950 border-slate-800 focus:border-blue-500/50" />
                             </div>
                         </CardContent>
                     </Card>
@@ -132,7 +132,7 @@ export default function SettingsPage() {
                                             <Globe className="h-5 w-5 text-emerald-500" />
                                         </div>
                                         <div>
-                                            <p className="font-medium">Milwaukee Open Data</p>
+                                            <p className="font-medium">National Socrata Network</p>
                                             <p className="text-xs text-slate-500">Auto-syncing every 6 hours</p>
                                         </div>
                                     </div>

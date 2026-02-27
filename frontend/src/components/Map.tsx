@@ -5,7 +5,7 @@ import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 
 mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN || "";
-const hasToken = !!mapboxgl.accessToken;
+const hasToken = !!mapboxgl.accessToken && mapboxgl.accessToken !== "your_mapbox_token_here";
 
 interface MarkerData {
   lng: number;
@@ -19,7 +19,7 @@ interface MapProps {
   markers?: MarkerData[];
 }
 
-export default function Map({ center = [-87.9065, 43.0389], zoom = 10, markers = [] }: MapProps) {
+export default function Map({ center = [-96.5795, 39.8283], zoom = 3.5, markers = [] }: MapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const markerRefs = useRef<mapboxgl.Marker[]>([]);

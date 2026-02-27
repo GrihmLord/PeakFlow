@@ -1,0 +1,8 @@
+{
+  "help": "https://data.milwaukee.gov/api/3/action/help_show?name=datastore_search",
+  "error": {
+    "__type": "Not Found Error",
+    "message": "Not found: Resource \"828e9630-d7cb-4224-99a7-968434778330\" was not found."
+  },
+  "success": false
+}
