@@ -4,11 +4,9 @@
   "private": true,
   "description": "PeakFlow Global Roofing Growth OS",
   "scripts": {
-    "dev": "node scripts/dev.js",
-    "dev:infra": "docker compose up db redis",
-    "start": "node scripts/start.js",
+    "dev": "vercel dev --listen 3005",
+    "dev:infra": "docker compose up db redis -d",
     "start:docker": "docker compose up",
-    "start:docker:detached": "docker compose up -d",
     "stop": "docker compose down"
   },
   "devDependencies": {
