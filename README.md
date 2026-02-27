@@ -100,48 +100,36 @@ peakflow/
 
 ### Prerequisites
 - **Docker Desktop** – for PostgreSQL + Redis (db only in hybrid mode)
-- **Node.js 20+** – for frontend and root scripts
-- **Python 3.11+** – for backend (hybrid mode only)
-- **API Access** – Mapbox Token, OpenAI Key, Twilio Credentials
+- **Node.js 20+** – for frontend and Vercel CLI
+- **Python 3.11+** – for backend API
+- **Vercel CLI** – Install via `npm i -g vercel`
+- **API Access** – Mapbox Token (`NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`), OpenAI Key, Twilio Credentials
 
 ### Quick Setup
 
 1. **Prerequisites**
    - Docker Desktop running
-   - Node.js 20+ (for `npm start`)
+   - Vercel CLI installed (`npm i -g vercel`)
 
-2. **Environment** (optional)
+2. **Environment**
    ```bash
-   cp .env.example .env
-   # Edit .env with API keys (Mapbox, OpenAI, etc.)
+   cp frontend/.env.example frontend/.env.local
+   # MUST ADD: NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=your_token_here in .env.local
    ```
 
-3. **Start Everything**
+3. **Start Everything (Vercel Monorepo)**
 
-   **Fast (recommended)** – hybrid: DB/Redis in Docker, backend + frontend native:
+   **Unified Dev Server**: Vercel handles both the Next.js frontend and FastAPI backend automatically.
    ```bash
-   pip install -r backend/requirements.txt  # once
-   npm run dev
+   # Install backend dependencies first
+   pip install -r backend/requirements.txt
+   
+   # Run the Vercel unified server
+   npx vercel dev --listen 3005
    ```
-   ~15–30 seconds startup. Hot reload on both frontend and backend.
+   Both serve seamlessly at http://localhost:3005
 
-   **Full** – all services in Docker (prod-like):
-   ```bash
-   npm start
-   ```
-
-   Both serve:
-   - **Frontend**: http://localhost:4000
-   - **API docs**: http://localhost:8000/docs
-
-   Or from VS Code/Cursor: `Ctrl+Shift+B` → **Run Task → PeakFlow: Dev (Hybrid)**
-
-4. **Detached mode** (background)
-   ```bash
-   npm run start:docker:detached
-   ```
-
-5. **Stop services**
+4. **Stop services**
    ```bash
    npm run stop
    ```
