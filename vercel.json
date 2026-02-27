@@ -26,6 +26,14 @@
         {
             "source": "/api/(.*)",
             "destination": "/backend/main.py"
+        },
+        {
+            "source": "/_next/(.*)",
+            "destination": "/frontend/_next/$1"
+        },
+        {
+            "source": "/favicon.ico",
+            "destination": "/frontend/favicon.ico"
         }
     ]
 }
