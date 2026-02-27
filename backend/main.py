@@ -1,7 +1,9 @@
+import sys
 import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from dotenv import load_dotenv
 load_dotenv()
-
 import redis.asyncio as redis
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -27,19 +29,17 @@ app.add_middleware(
 )
 
 # --- Health Checks ---
-@app.get("/health")
+@app.get("/api/health")
 async def health():
     """Simple health check (backwards compatible)."""
     return {"status": "healthy"}
 
-
-@app.get("/health/live")
+@app.get("/api/health/live")
 async def liveness():
     """Liveness probe: process is running."""
     return {"status": "ok"}
 
-
-@app.get("/health/ready")
+@app.get("/api/health/ready")
 async def readiness(db: AsyncSession = Depends(get_db)):
     """Readiness probe: DB and Redis are reachable."""
     errors = []
@@ -59,16 +59,16 @@ async def readiness(db: AsyncSession = Depends(get_db)):
     return {"status": "ready"}
 
 # --- CRM Endpoints ---
-@app.get("/crm/contacts", response_model=List[Dict[str, Any]])
+@app.get("/api/crm/contacts", response_model=List[Dict[str, Any]])
 async def list_contacts(db: AsyncSession = Depends(get_db)):
     return await crm_logic.get_contacts(db)
 
-@app.post("/crm/contacts", dependencies=[Depends(require_api_key)])
+@app.post("/api/crm/contacts", dependencies=[Depends(require_api_key)])
 async def add_contact(contact_data: Dict[str, Any], db: AsyncSession = Depends(get_db)):
     return await crm_logic.create_contact(db, contact_data)
 
 # --- Market Intelligence Endpoints ---
-@app.get("/leads/permits")
+@app.get("/api/leads/permits")
 async def list_leads(db: AsyncSession = Depends(get_db)):
     from sqlalchemy.future import select
     stmt = select(models.Permit).order_by(models.Permit.applied_date.desc()).limit(100)
@@ -76,7 +76,7 @@ async def list_leads(db: AsyncSession = Depends(get_db)):
     return result.scalars().all()
 
 # --- AI Helper Endpoints ---
-@app.post("/ai/analyze")
+@app.post("/api/ai/analyze")
 async def analyze_intent(data: Dict[str, Any]):
     transcript = data.get("transcript")
     if not transcript:
