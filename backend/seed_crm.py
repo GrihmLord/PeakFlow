@@ -1,6 +1,6 @@
 import asyncio
-from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession
+from database import AsyncSessionLocal, engine
 from models import Contact
 import uuid
 from datetime import datetime
@@ -9,11 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://admin:password@localhost:5432/peakflow")
-
 async def seed_contacts():
-    engine = create_async_engine(DATABASE_URL, echo=True)
-    async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
     contacts = [
         {
@@ -45,7 +41,7 @@ async def seed_contacts():
         }
     ]
 
-    async with async_session() as session:
+    async with AsyncSessionLocal() as session:
         for c_data in contacts:
             contact = Contact(
                 id=uuid.uuid4(),
