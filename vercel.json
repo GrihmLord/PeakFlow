@@ -10,6 +10,18 @@
             "use": "@vercel/python"
         }
     ],
+    "redirects": [
+        {
+            "source": "/",
+            "destination": "/frontend/dashboard/leads",
+            "permanent": false
+        },
+        {
+            "source": "/dashboard/(.*)",
+            "destination": "/frontend/dashboard/$1",
+            "permanent": false
+        }
+    ],
     "rewrites": [
         {
             "source": "/api/(.*)",
